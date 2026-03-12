@@ -1,0 +1,76 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    date: string;
+    author: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={frontmatter.title}>
+  <article class="post">
+    <header class="post-header">
+      <h1>{frontmatter.title}</h1>
+      <div class="post-meta">
+        <span>{frontmatter.date}</span>
+        <span>by {frontmatter.author}</span>
+      </div>
+    </header>
+    <div class="post-content">
+      <slot />
+    </div>
+  </article>
+
+  <style>
+    .post-header {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    .post-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      color: #1a1a2e;
+    }
+    .post-meta {
+      color: #999;
+      font-size: 0.875rem;
+      display: flex;
+      gap: 16px;
+    }
+    .post-content {
+      font-size: 1.125rem;
+    }
+    .post-content h2 {
+      font-size: 1.75rem;
+      margin: 40px 0 20px;
+      color: #1a1a2e;
+    }
+    .post-content p {
+      margin-bottom: 20px;
+    }
+    .post-content code {
+      background: #f4f4f4;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .post-content pre {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    .post-content pre code {
+      background: none;
+      padding: 0;
+    }
+  </style>
+</BaseLayout>
